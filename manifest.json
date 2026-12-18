@@ -1,1 +1,20 @@
-{"pages": {}}
+{
+  "pages": {
+    "room-3d-viewer": {
+      "created": "2026-12-18T03:59:52+00:00",
+      "files": [
+        "index.html"
+      ],
+      "sha256": "cb4b207d56e4ef0c8df5a1f3aec4b16584a57923b4de2b54c108eee8942aac37",
+      "source_ids": [
+        "https://claude.ai/artifact/WUZ5ty5oq6zeJPygYcs83r"
+      ],
+      "source_paths": [
+        "/home/claude/mb/out/room_viewer.html"
+      ],
+      "title": "Room 3D viewer",
+      "updated": "2026-12-18T03:59:52+00:00",
+      "versions": 1
+    }
+  }
+}
