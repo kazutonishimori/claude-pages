@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="claude-pages-version" content="7cebe7a98156">
+<meta name="claude-pages-version" content="e7109bb4589a">
 <meta name="claude-pages-slug" content="room-3d-viewer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -41,39 +41,53 @@ main{position:relative;flex:1}
 #info{position:absolute;left:12px;top:10px;font-size:14px;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:min(420px,60%)}
 #info:empty{display:none}#info small{display:block;color:var(--mute);font-size:12px;word-break:break-all}
 @media (max-width:700px){#side{width:200px}}
+#ctrl{position:absolute;left:10px;top:10px;width:232px;max-height:calc(100% - 60px);overflow:auto;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:6px 10px 10px;font-size:13px}
+#ctrl summary{font-weight:800;cursor:pointer;min-height:30px;display:flex;align-items:center}
+#ctrl .sec{margin-top:8px}#ctrl h2{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+#ctrl .row{display:flex;flex-wrap:wrap;gap:5px}#ctrl button{min-height:32px;padding:0 10px;font-size:13px}
+#ctrl .wp{height:34px;font-size:13px;justify-content:space-between;margin-top:5px}
+#ctrl .note{margin:6px 0 0;font-size:12px;line-height:1.35;color:var(--mute)}
+#ovl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ml{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:800;color:#fff;background:#c2185b;padding:2px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ml small{display:block;font-size:10.5px;font-weight:600;opacity:.9}
+.pl{position:absolute;transform:translate(-50%,-100%);font-size:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);padding:1px 7px;border-radius:5px;white-space:nowrap}
+main.measuring #c{cursor:crosshair}
 </style>
 <header>
   <h1>Room 3D viewer<small>354 × 352 cm, 240 cm ceiling</small></h1>
-  <div class="bar" id="views">
-    <button data-v="over" aria-pressed="true">Overview</button>
-    <button data-v="inside">Inside</button>
-  </div>
-  <div class="bar" id="wpbar">
-    <label class="wp">Wallpaper <input type="color" id="wp" value="#2b4a33" aria-label="Wallpaper colour"></label>
-    <label class="wp">Curtains <input type="color" id="ct" value="#d9ccb8" aria-label="Curtain colour"></label>
-    <label class="wp">Built-ins <input type="color" id="jc" value="#5c3b21" aria-label="Built-ins paint colour (window trim stays walnut)"></label>
-    <button id="bb" aria-pressed="false">Beadboard</button>
-  </div>
-  <div class="bar" id="closetbar" role="group" aria-label="Closet doors">
-    <button data-c="cclosed" aria-pressed="true">Closet shut</button>
-    <button data-c="copen" aria-pressed="false">Closet open</button>
-  </div>
-  <div class="bar" id="bedbar" role="group" aria-label="Murphy bed">
-    <button data-b="closed" aria-pressed="true">Bed folded</button>
-    <button data-b="open" aria-pressed="false">Bed expanded</button>
-  </div>
-  <div class="bar">
-    <button id="ceil" aria-pressed="true">Ceiling</button>
-    <button id="cut" aria-pressed="true">Cutaway</button>
-    <button id="lab" aria-pressed="false">Parts by name</button>
-  </div>
 </header>
 <main>
   <canvas id="c"></canvas>
   <div id="msg">Loading 3D viewer…</div>
   <div id="labels" hidden></div>
+  <div id="ovl"></div>
+  <details id="ctrl" open><summary>Controls</summary>
+    <div class="sec"><h2>View</h2><div class="row" id="views">
+      <button data-v="over" aria-pressed="true">Overview</button>
+      <button data-v="inside">Inside</button></div></div>
+    <div class="sec"><h2>Show</h2><div class="row">
+      <button id="ceil" aria-pressed="true">Ceiling</button>
+      <button id="cut" aria-pressed="true">Cutaway</button>
+      <button id="ppl" aria-pressed="true">People</button>
+      <button id="bb" aria-pressed="false">Beadboard</button>
+      <button id="lab" aria-pressed="false">Parts by name</button></div></div>
+    <div class="sec"><h2>Murphy bed</h2><div class="row" id="bedbar" role="group" aria-label="Murphy bed">
+      <button data-b="closed" aria-pressed="true">Folded</button>
+      <button data-b="open" aria-pressed="false">Expanded</button></div></div>
+    <div class="sec"><h2>Closet doors</h2><div class="row" id="closetbar" role="group" aria-label="Closet doors">
+      <button data-c="cclosed" aria-pressed="true">Shut</button>
+      <button data-c="copen" aria-pressed="false">Open</button></div></div>
+    <div class="sec"><h2>Colours</h2>
+      <label class="wp">Wallpaper <input type="color" id="wp" value="#2b4a33" aria-label="Wallpaper colour"></label>
+      <label class="wp">Curtains <input type="color" id="ct" value="#d9ccb8" aria-label="Curtain colour"></label>
+      <label class="wp">Built-ins <input type="color" id="jc" value="#5c3b21" aria-label="Built-ins paint colour (window trim stays walnut)"></label></div>
+    <div class="sec"><h2>Measure</h2><div class="row">
+      <button id="meas" aria-pressed="false">Measure</button>
+      <button id="mclear">Clear</button></div>
+      <p class="note" id="mnote">Turn on, then click two points. Hold Shift to lock to one direction. Esc cancels.</p></div>
+  </details>
   <details id="side" open hidden><summary>Parts by name</summary><div id="plist"></div></details>
-  <div class="hint">Click a part to see its name · drag to orbit · right-drag or two fingers to pan · scroll or pinch to zoom</div>
+  <div class="hint" id="hint">Click a part to see its name · drag to orbit · right-drag or two fingers to pan · scroll or pinch to zoom</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -236,11 +250,12 @@ function plistFill() {
     b.setAttribute('aria-pressed', c === sel); b.innerHTML = '<b>' + c + '</b>' + t; b.onclick = () => pick(c); el.appendChild(b); }
 }
 plistFill();
-if (matchMedia('(max-width: 700px)').matches) document.getElementById('side').open = false;
+if (matchMedia('(max-width: 700px)').matches) { document.getElementById('side').open = false; document.getElementById('ctrl').open = false; }
 const ray = new THREE.Raycaster(); let down = null;
 cv.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
 cv.addEventListener('pointerup', e => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  if (measuring) { measureAt(e); return; }
   const rc = cv.getBoundingClientRect();
   ray.setFromCamera({x: (e.clientX - rc.left) / rc.width * 2 - 1, y: -(e.clientY - rc.top) / rc.height * 2 + 1}, cam);
   const ms = []; for (const g of scene.children) for (const m of g.children) if (m.isMesh && shown(m)) ms.push(m);
@@ -248,6 +263,102 @@ cv.addEventListener('pointerup', e => {
   const m = h && h.object;
   if (m && m.userData.g) pick(m.userData.g, m.userData.n); else pick(null);
 });
+
+// ---------- people: simple mannequins at true height (170 cm man standing, 160 cm woman seated on the bay seat) ----------
+const people = new THREE.Group(); scene.add(people);
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function figure(Hh, female, seated, colour) {
+  const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({color: new THREE.Color(colour).convertSRGBToLinear(), roughness: 0.85});
+  const k = Hh, sx = female ? 0.93 : 1;              // proportions as fractions of stature (anthropometric averages)
+  const add = (geo, p, s) => { const m = new THREE.Mesh(geo, mat); m.position.copy(p); if (s) m.scale.copy(s); m.castShadow = m.receiveShadow = true; m.userData.g = ''; g.add(m); return m; };
+  const ball = (p, r) => add(new THREE.SphereGeometry(r, 20, 14), p);
+  const ell = (p, rx, ry, rz) => add(new THREE.SphereGeometry(1, 28, 18), p, V3(rx, ry, rz));
+  const limb = (a, b, ra, rb) => { const d = b.clone().sub(a), L = d.length();
+    const m = add(new THREE.CylinderGeometry(rb, ra, L, 18, 1, true), a.clone().add(b).multiplyScalar(0.5));
+    m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); ball(a, ra); ball(b, rb); };
+  // hip joints and lower body
+  const hy = seated ? 0.312 * k : 0.52 * k;          // seated: hip joint ~5 cm above a 45 cm cushion
+  const J = {}; for (const s of [-1, 1]) {
+    const hip = V3(s * 0.052 * k, hy, 0);
+    const knee = seated ? V3(s * 0.062 * k, hy - 0.021 * k, 0.243 * k) : V3(s * 0.058 * k, 0.285 * k, 0.004 * k);
+    const ank = seated ? V3(s * 0.066 * k, 0.045 * k, 0.257 * k) : V3(s * 0.058 * k, 0.045 * k, 0);
+    J[s] = {hip, knee, ank};
+    limb(hip, knee, 0.05 * k * sx, 0.032 * k); limb(knee, ank, 0.03 * k, 0.019 * k);
+    ell(ank.clone().add(V3(0, -0.022 * k, 0.045 * k)), 0.026 * k, 0.018 * k, 0.078 * k);     // foot
+  }
+  // torso, stacked from the pelvis (offset so the body sits on the hips in both poses)
+  const dy = hy - 0.52 * k, lean = seated ? -0.015 * k : 0;
+  const P = (y, z = 0) => V3(0, y * k + dy, z * k + lean);
+  ell(P(0.55), (female ? 0.1 : 0.09) * k, 0.065 * k, 0.07 * k);                            // pelvis
+  ell(P(0.63), 0.082 * k * sx, 0.08 * k, 0.062 * k);                                      // waist
+  ell(P(0.725, 0.004), 0.1 * k * sx, 0.09 * k, 0.07 * k);                                  // chest
+  limb(P(0.8), P(0.865), 0.026 * k, 0.024 * k);                                           // neck
+  ell(P(0.925, 0.008), 0.047 * k, 0.064 * k, 0.056 * k);                                  // head (top at stature)
+  // arms
+  for (const s of [-1, 1]) {
+    const sh = P(0.808).add(V3(s * 0.112 * k * sx, 0, 0)), el = sh.clone().add(seated ? V3(s * 0.012 * k, -0.178 * k, 0.045 * k) : V3(s * 0.02 * k, -0.186 * k, -0.01 * k));
+    const wr = seated ? V3(s * 0.085 * k, hy + 0.045 * k, 0.16 * k) : el.clone().add(V3(0, -0.146 * k, 0.02 * k));
+    limb(sh, el, 0.03 * k * sx, 0.021 * k); limb(el, wr, 0.02 * k, 0.015 * k);
+    const hd = wr.clone().sub(el).normalize().multiplyScalar(0.05 * k).add(wr);
+    ell(hd, 0.012 * k, 0.04 * k, 0.025 * k).quaternion.setFromUnitVectors(V3(0, 1, 0), wr.clone().sub(el).normalize());
+  }
+  return g;
+}
+const man = figure(170, false, false, '#7f8fa0'); man.position.set(245, 0, -175); man.rotation.y = Math.atan2(-95, 125);
+const woman = figure(160, true, true, '#b88c7a'); woman.position.set(160, 0, -22); woman.rotation.y = Math.PI;   // facing into the room
+people.add(man, woman);
+const pTags = [[man, '170 cm', 172], [woman, '160 cm (seated)', 0.792 * 160]].map(([o, t, y]) => {
+  const d = document.createElement('div'); d.className = 'pl'; d.textContent = t; document.getElementById('ovl').appendChild(d);
+  return {o, d, v: new THREE.Vector3(o.position.x, y + 4, o.position.z)}; });
+tog('ppl', on => people.visible = on);
+
+// ---------- measuring: click two points on any surface; Shift locks the second point to the main direction ----------
+let measuring = false, mA = null; const meas = [];
+const mMat = new THREE.LineBasicMaterial({color: 0xc2185b, depthTest: false, transparent: true});
+const dotGeo = new THREE.SphereGeometry(1.3, 12, 8), dotMat = new THREE.MeshBasicMaterial({color: 0xc2185b, depthTest: false, transparent: true});
+const mGroup = new THREE.Group(); mGroup.renderOrder = 10; scene.add(mGroup);
+const dot = p => { const m = new THREE.Mesh(dotGeo, dotMat); m.position.copy(p); m.renderOrder = 10; mGroup.add(m); return m; };
+function seg(a, b) { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), mMat); l.renderOrder = 10; mGroup.add(l); return l; }
+function hitAt(e) {
+  const rc = cv.getBoundingClientRect();
+  ray.setFromCamera({x: (e.clientX - rc.left) / rc.width * 2 - 1, y: -(e.clientY - rc.top) / rc.height * 2 + 1}, cam);
+  const ms = []; for (const g of scene.children) if (g !== mGroup && g !== people) for (const m of g.children) if (m.isMesh && shown(m)) ms.push(m);
+  if (people.visible) people.traverse(m => { if (m.isMesh) ms.push(m); });
+  const h = ray.intersectObjects(ms, false).find(x => x.object.material.opacity === undefined || x.object.material.opacity > 0.6);
+  return h && h.point.clone();
+}
+function lock(a, b, e) { if (!e.shiftKey) return b; const d = b.clone().sub(a), ax = ['x', 'y', 'z'].reduce((m, q) => Math.abs(d[q]) > Math.abs(d[m]) ? q : m, 'x');
+  const p = a.clone(); p[ax] = b[ax]; return p; }
+const mlabel = () => { const d = document.createElement('div'); d.className = 'ml'; document.getElementById('ovl').appendChild(d); return d; };
+function setLabel(m) { const d = m.b.clone().sub(m.a), f = v => Math.abs(v).toFixed(1);
+  m.d.innerHTML = d.length().toFixed(1) + ' cm<small>E–W ' + f(d.x) + ' · up ' + f(d.y) + ' · N–S ' + f(d.z) + '</small>'; }
+let live = null;
+function measureAt(e) {
+  let p = hitAt(e); if (!p) return;
+  if (!mA) { mA = {p, dot: dot(p)}; return; }
+  p = lock(mA.p, p, e);
+  if (live) { mGroup.remove(live.l); live.d.remove(); live = null; }
+  const m = {a: mA.p, b: p, d: mlabel()}; m.objs = [mA.dot, dot(p), seg(mA.p, p)]; setLabel(m); meas.push(m); mA = null;
+}
+cv.addEventListener('pointermove', e => {
+  if (!measuring || !mA || e.buttons) return;
+  let p = hitAt(e); if (!p) return; p = lock(mA.p, p, e);
+  if (!live) live = {l: seg(mA.p, p), d: mlabel(), a: mA.p, b: p};
+  live.b = p; live.l.geometry.setFromPoints([mA.p, p]); setLabel(live);
+});
+function cancelPending() { if (mA) { mGroup.remove(mA.dot); mA = null; } if (live) { mGroup.remove(live.l); live.d.remove(); live = null; } }
+addEventListener('keydown', e => { if (e.key === 'Escape') cancelPending(); });
+const hintEl = document.getElementById('hint'), hint0 = hintEl.textContent;
+tog('meas', on => { measuring = on; main.classList.toggle('measuring', on); if (!on) cancelPending();
+  hintEl.textContent = on ? 'Measuring: click two points · Shift locks to one direction · Esc cancels · drag still orbits' : hint0; });
+document.getElementById('mclear').addEventListener('click', () => { cancelPending();
+  for (const m of meas) { m.d.remove(); for (const o of m.objs) mGroup.remove(o); } meas.length = 0; });
+function overlay(w, h) {
+  const place = (d, v, ok = true) => { const p = v.clone().project(cam); const s = ok && p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05;
+    d.style.display = s ? '' : 'none'; if (s) { d.style.left = (p.x + 1) / 2 * w + 'px'; d.style.top = (1 - p.y) / 2 * h + 'px'; } };
+  for (const m of meas.concat(live ? [live] : [])) place(m.d, m.a.clone().add(m.b).multiplyScalar(0.5));
+  for (const t of pTags) place(t.d, t.v, people.visible);
+}
 
 function size() {
   const w = main.clientWidth, h = main.clientHeight;
@@ -282,6 +393,7 @@ function tick(now) {
     if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2) { b.y = a.y + (a.h + b.h) / 2 + 1; j = -1; }
   }
   for (const v of vis) v.l.d.style.top = v.y + 'px';
+  overlay(w, h);
   r.render(scene, cam);
   requestAnimationFrame(tick);
 }
