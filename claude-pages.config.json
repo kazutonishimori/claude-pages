@@ -1,0 +1,15 @@
+{
+  "github_user": "kazutonishimori",
+  "repo": "claude-pages",
+  "branch": "main",
+  "git_remote": "git@github.com-kazutonishimori:kazutonishimori/claude-pages.git",
+  "base_url": "https://kazutonishimori.github.io/claude-pages",
+  "local_repo_path": "~/code/claude-pages",
+  "update_detection": {
+    "similarity_threshold": 0.6,
+    "match_on_title": true
+  },
+  "push": true,
+  "wait_for_live_seconds": 0,
+  "reserved_names": ["bin", "skills", ".claude", ".git", ".github", "assets"]
+}
